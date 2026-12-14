@@ -1,0 +1,48 @@
+{
+  "name": "soc-hunting-field-guide",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "validate": "node scripts/validate-catalog.mjs",
+    "check": "astro check",
+    "prebuild": "npm run validate"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.3",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  },
+  "description": "Manual prático e independente de fornecedor para threat hunting em SOC.",
+  "author": "Diogo Vaz de Caldas",
+  "license": "(CC-BY-4.0 AND MIT)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "homepage": "https://diogovdcpa.github.io/soc-hunting-field-guide/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diogovdcpa/soc-hunting-field-guide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/diogovdcpa/soc-hunting-field-guide/issues"
+  },
+  "keywords": [
+    "soc",
+    "threat-hunting",
+    "mitre-attack",
+    "siem",
+    "xdr",
+    "edr",
+    "cybersecurity",
+    "portuguese"
+  ]
+}

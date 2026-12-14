@@ -1,0 +1,239 @@
+[
+  {
+    "id": "ativos-exposicao",
+    "nome": "Ativos e exposição",
+    "fase": 1,
+    "status": "mapeado",
+    "categorias": [
+      "CMDB",
+      "Inventário",
+      "CAASM",
+      "EASM/ASM",
+      "Vulnerabilidades",
+      "CTEM",
+      "Patch",
+      "BAS"
+    ],
+    "evidencia": "Dono, criticidade, exposição, CVE, ativo desconhecido e controle testado.",
+    "guia": null
+  },
+  {
+    "id": "endpoint-servidor",
+    "nome": "Endpoint e servidor",
+    "fase": 1,
+    "status": "guia-pronto",
+    "categorias": [
+      "EPP/NGAV",
+      "EDR",
+      "XDR",
+      "ePO",
+      "HIPS",
+      "FIM",
+      "Device control",
+      "UEM/MDM/MTD"
+    ],
+    "evidencia": "Processo, arquivo, registro, memória, rede do host, postura e isolamento.",
+    "guia": "camadas/endpoint-e-servidor"
+  },
+  {
+    "id": "identidade",
+    "nome": "Identidade",
+    "fase": 1,
+    "status": "guia-pronto",
+    "categorias": [
+      "AD",
+      "Entra ID/IdP",
+      "SSO",
+      "MFA",
+      "IAM",
+      "IGA",
+      "PAM/PIM",
+      "ITDR",
+      "UEBA",
+      "PKI"
+    ],
+    "evidencia": "Logon, token, grupo, papel, sessão privilegiada, risco e mudança de credencial.",
+    "guia": "camadas/identidade"
+  },
+  {
+    "id": "email-colaboracao",
+    "nome": "E-mail e colaboração",
+    "fase": 1,
+    "status": "guia-pronto",
+    "categorias": [
+      "Antispam/SEG",
+      "Anti-phishing",
+      "Sandbox",
+      "CDR",
+      "DMARC/DKIM/SPF",
+      "DLP",
+      "Auditoria M365/Google"
+    ],
+    "evidencia": "Remetente, URL, anexo, entrega, clique, regra de caixa e compartilhamento.",
+    "guia": "camadas/email-e-colaboracao"
+  },
+  {
+    "id": "web-saas",
+    "nome": "Navegador, web e SaaS",
+    "fase": 2,
+    "status": "mapeado",
+    "categorias": [
+      "Proxy/SWG",
+      "CASB",
+      "SSE/SASE",
+      "DNS security",
+      "RBI",
+      "Browser security"
+    ],
+    "evidencia": "Domínio, URL, categoria, upload/download, SaaS descoberto e sessão web.",
+    "guia": null
+  },
+  {
+    "id": "rede-acesso",
+    "nome": "Rede e acesso remoto",
+    "fase": 1,
+    "status": "guia-pronto",
+    "categorias": [
+      "NGFW/Firewall",
+      "IPS/IDS",
+      "NDR/NTA",
+      "NetFlow",
+      "DNS/DHCP",
+      "NAC",
+      "Microsegmentação",
+      "VPN",
+      "ZTNA"
+    ],
+    "evidencia": "Fluxo, sessão, SNI, assinatura, varredura, beaconing e tráfego leste-oeste.",
+    "guia": "camadas/rede-e-acesso"
+  },
+  {
+    "id": "aplicacao-api",
+    "nome": "Aplicação e API",
+    "fase": 1,
+    "status": "guia-pronto",
+    "categorias": [
+      "WAF/WAAP",
+      "API security",
+      "RASP",
+      "CDN",
+      "Bot management",
+      "Logs de aplicação"
+    ],
+    "evidencia": "Requisição, payload, autenticação, erro, abuso de API e webshell.",
+    "guia": "camadas/aplicacao-e-api"
+  },
+  {
+    "id": "cloud-plataforma",
+    "nome": "Cloud e plataforma",
+    "fase": 1,
+    "status": "guia-pronto",
+    "categorias": [
+      "CSPM",
+      "CWPP",
+      "CNAPP",
+      "CDR",
+      "CIEM",
+      "AWS/Azure/GCP",
+      "Kubernetes",
+      "Containers"
+    ],
+    "evidencia": "API, IAM, recurso criado, chave, storage, rede, workload e RBAC.",
+    "guia": "camadas/cloud-e-plataforma"
+  },
+  {
+    "id": "dados-backup",
+    "nome": "Dados e backup",
+    "fase": 2,
+    "status": "mapeado",
+    "categorias": [
+      "DLP",
+      "DSPM",
+      "Classificação",
+      "Database activity",
+      "Backup",
+      "Snapshot",
+      "E-discovery"
+    ],
+    "evidencia": "Acesso, exportação, compartilhamento, deleção, restauração e impacto de ransomware.",
+    "guia": null
+  },
+  {
+    "id": "desenvolvimento-supply-chain",
+    "nome": "Desenvolvimento e supply chain",
+    "fase": 3,
+    "status": "mapeado",
+    "categorias": [
+      "Git/SCM",
+      "CI/CD",
+      "SAST/DAST/SCA",
+      "Secrets scanning",
+      "SBOM",
+      "Assinatura de artefato"
+    ],
+    "evidencia": "Commit, pipeline, segredo, dependência, build, deploy e proveniência.",
+    "guia": null
+  },
+  {
+    "id": "ot-iot-fisico",
+    "nome": "OT, IoT e físico",
+    "fase": 4,
+    "status": "mapeado",
+    "categorias": [
+      "OT monitoring",
+      "ICS",
+      "IoT security",
+      "Câmeras",
+      "Controle de acesso físico"
+    ],
+    "evidencia": "Ativo industrial, protocolo, comando, presença e acesso a área.",
+    "guia": null
+  },
+  {
+    "id": "inteligencia-engano",
+    "nome": "Inteligência e engano",
+    "fase": 2,
+    "status": "mapeado",
+    "categorias": [
+      "Threat intelligence/TIP",
+      "Dark web monitoring",
+      "Deception",
+      "Honeypot",
+      "Canary token"
+    ],
+    "evidencia": "IOC, TTP, credencial vazada e interação com isca.",
+    "guia": null
+  },
+  {
+    "id": "operacao-resposta",
+    "nome": "Operação e resposta",
+    "fase": 1,
+    "status": "mapeado",
+    "categorias": [
+      "SIEM",
+      "Data lake",
+      "Pipeline de logs",
+      "SOAR",
+      "Case management",
+      "DFIR",
+      "MDR/MSSP"
+    ],
+    "evidencia": "Correlação, retenção, enriquecimento, ação, evidência e SLA.",
+    "guia": null
+  },
+  {
+    "id": "ia-agentes",
+    "nome": "IA e agentes",
+    "fase": 3,
+    "status": "mapeado",
+    "categorias": [
+      "Copilotos/LLM",
+      "Gateway de IA",
+      "MCP e ferramentas",
+      "Identidade de agente",
+      "DLP para IA"
+    ],
+    "evidencia": "Prompt, ferramenta chamada, dado acessado, aprovação e ação executada.",
+    "guia": null
+  }
+]

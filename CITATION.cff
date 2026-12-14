@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Se você usar este manual, cite-o conforme abaixo."
+title: "Manual de Hunting para SOC"
+abstract: "Guia prático em português, independente de fornecedor, para threat hunting em SOC."
+type: software
+authors:
+  - family-names: "Vaz de Caldas"
+    given-names: "Diogo"
+    orcid: "https://orcid.org/0009-0000-7373-9349"
+version: "0.1.0"
+date-released: "2026-12-13"
+repository-code: "https://github.com/diogovdcpa/soc-hunting-field-guide"
+url: "https://diogovdcpa.github.io/soc-hunting-field-guide/"
+license: CC-BY-4.0
+keywords:
+  - SOC
+  - threat hunting
+  - MITRE ATT&CK
+  - SIEM
+  - XDR
+  - EDR

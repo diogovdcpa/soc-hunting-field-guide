@@ -1,0 +1,33 @@
+name: Novo hunt
+description: Propor um hunt reutilizável para o manual
+title: "[HUNT] "
+labels: ["hunt"]
+body:
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: Pergunta do hunt
+      description: Qual comportamento será testado?
+    validations:
+      required: true
+  - type: textarea
+    id: fontes
+    attributes:
+      label: Camadas e fontes
+      description: Endpoint, identidade, e-mail, rede, WAF, cloud etc.
+    validations:
+      required: true
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Evidência esperada
+      description: Campos, pivôs e explicações benignas.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Não incluí dado real de cliente, empregador ou ambiente produtivo.
+          required: true

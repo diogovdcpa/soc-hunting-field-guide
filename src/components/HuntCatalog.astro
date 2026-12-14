@@ -1,0 +1,82 @@
+---
+import hunts from '../data/hunts.json';
+import camadas from '../data/camadas.json';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const camadaNome = Object.fromEntries(camadas.map((c) => [c.id, c.nome]));
+const dificuldades = [...new Set(hunts.map((h) => h.dificuldade))];
+---
+<div class="filter-bar" data-hunt-filters>
+  <label>Buscar
+    <input type="search" placeholder="Ex.: LSASS, phishing, DNS" data-filter="q" />
+  </label>
+  <label>Camada
+    <select data-filter="camada">
+      <option value="">Todas</option>
+      {camadas.map((c) => <option value={c.id}>{c.nome}</option>)}
+    </select>
+  </label>
+  <label>Dificuldade
+    <select data-filter="dificuldade">
+      <option value="">Todas</option>
+      {dificuldades.map((d) => <option value={d}>{d}</option>)}
+    </select>
+  </label>
+  <label>Status
+    <select data-filter="status">
+      <option value="">Todos</option>
+      <option value="rascunho">Rascunho</option>
+      <option value="lab">Testado em lab</option>
+      <option value="validado-em-campo">Validado em campo</option>
+    </select>
+  </label>
+</div>
+<p class="small" data-hunt-count>{hunts.length} hunts no catálogo inicial.</p>
+<div class="hunt-grid" data-hunt-grid>
+  {hunts.map((hunt) => (
+    <article
+      class="hunt-card"
+      data-search={`${hunt.id} ${hunt.titulo} ${hunt.pergunta} ${hunt.fontes.join(' ')} ${hunt.mitre.join(' ')}`.toLowerCase()}
+      data-camadas={hunt.camadas.join(' ')}
+      data-dificuldade={hunt.dificuldade}
+      data-status={hunt.status}
+    >
+      <h3><a href={`${base}hunts/${hunt.slug}/`}>{hunt.id} · {hunt.titulo}</a></h3>
+      <p>{hunt.pergunta}</p>
+      <div class="meta">
+        <span class="badge">{hunt.dificuldade}</span>
+        <span class="badge">{hunt.status}</span>
+        {hunt.mitre.map((m) => <span class="badge">{m}</span>)}
+      </div>
+      <p class="small">{hunt.camadas.map((id) => camadaNome[id]).join(' · ')}</p>
+      <p class="small">Fontes: {hunt.fontes.join(', ')}</p>
+      <p class="small">Janela: {hunt.janela}</p>
+      <p class="small">Tempo estimado: {hunt.tempo_estimado} · Revisado em {hunt.revisado_em}</p>
+    </article>
+  ))}
+</div>
+<script>
+  const root = document.querySelector('[data-hunt-filters]');
+  const grid = document.querySelector('[data-hunt-grid]');
+  const count = document.querySelector('[data-hunt-count]');
+  if (root && grid && count) {
+    const cards = [...grid.querySelectorAll<HTMLElement>('.hunt-card')];
+    const apply = () => {
+      const q = root.querySelector<HTMLInputElement>('[data-filter="q"]')?.value.trim().toLowerCase() ?? '';
+      const camada = root.querySelector<HTMLSelectElement>('[data-filter="camada"]')?.value ?? '';
+      const dificuldade = root.querySelector<HTMLSelectElement>('[data-filter="dificuldade"]')?.value ?? '';
+      const status = root.querySelector<HTMLSelectElement>('[data-filter="status"]')?.value ?? '';
+      let visible = 0;
+      for (const card of cards) {
+        const ok = (!q || (card.dataset.search ?? '').includes(q))
+          && (!camada || (card.dataset.camadas ?? '').split(' ').includes(camada))
+          && (!dificuldade || card.dataset.dificuldade === dificuldade)
+          && (!status || card.dataset.status === status);
+        card.hidden = !ok;
+        if (ok) visible += 1;
+      }
+      count.textContent = `${visible} hunt(s) encontrado(s).`;
+    };
+    root.addEventListener('input', apply);
+    root.addEventListener('change', apply);
+  }
+</script>

@@ -1,0 +1,23 @@
+---
+import camadas from '../data/camadas.json';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const labels: Record<string, string> = {
+  'mapeado': 'Mapeado',
+  'guia-pronto': 'Guia inicial pronto',
+  'hunts-prontos': 'Hunts prontos',
+  'adaptador-testado': 'Adaptador testado',
+};
+---
+<div class="coverage-grid">
+  {camadas.map((camada) => (
+    <article class="coverage-card">
+      <h3>{camada.guia ? <a href={`${base}${camada.guia}/`}>{camada.nome}</a> : camada.nome}</h3>
+      <div class="meta">
+        <span class="badge">Fase {camada.fase}</span>
+        <span class="badge"><strong>{labels[camada.status] ?? camada.status}</strong></span>
+      </div>
+      <p>{camada.evidencia}</p>
+      <p class="small">{camada.categorias.join(' · ')}</p>
+    </article>
+  ))}
+</div>

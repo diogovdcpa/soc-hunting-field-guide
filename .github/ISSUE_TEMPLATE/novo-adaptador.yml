@@ -1,0 +1,25 @@
+name: Novo adaptador
+description: Propor query ou guia de fornecedor testado
+title: "[Adaptador] "
+labels: ["adapter"]
+body:
+  - type: input
+    id: fornecedor
+    attributes:
+      label: Fornecedor/produto
+    validations:
+      required: true
+  - type: textarea
+    id: teste
+    attributes:
+      label: Como foi testado?
+      description: Lab, versão, campos, limitações e falsos positivos.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidade
+    attributes:
+      label: Privacidade
+      options:
+        - label: Não incluí dado real de cliente, empregador ou ambiente produtivo.
+          required: true

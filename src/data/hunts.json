@@ -1,0 +1,605 @@
+[
+  {
+    "id": "HUNT-000",
+    "slug": "hunt-000-fonte-silenciosa",
+    "titulo": "Fonte silenciosa ou telemetria degradada",
+    "pergunta": "Quais fontes, ativos ou usuários pararam de enviar telemetria útil sem que o SOC percebesse?",
+    "camadas": [
+      "operacao-resposta",
+      "endpoint-servidor",
+      "identidade",
+      "rede-acesso"
+    ],
+    "fontes": [
+      "SIEM/XDR",
+      "Inventário/CMDB",
+      "Saúde de agente/coletor",
+      "Calendário de mudanças"
+    ],
+    "mitre": [
+      "TA0005 Defense Evasion",
+      "T1562 Impair Defenses"
+    ],
+    "dificuldade": "iniciante",
+    "status": "rascunho",
+    "passos": [
+      "Compare o inventário esperado com as fontes vistas na janela.",
+      "Agrupe por fonte, ativo e último evento; ordene pelo maior silêncio.",
+      "Separe manutenção, ativo desligado, falha de agente, parse e retenção.",
+      "Confirme se alertas e hunts dependentes ficaram cegos no período."
+    ],
+    "benignos": [
+      "Janela de manutenção",
+      "Ativo desativado sem baixa no inventário",
+      "Mudança de coletor ou fuso horário"
+    ],
+    "pivos": [
+      "Ativo",
+      "Fonte",
+      "Coletor",
+      "Último evento",
+      "Dono do ativo"
+    ],
+    "janela": "Últimas 24 horas para operação; 7 a 30 dias para baseline",
+    "tempo_estimado": "30 a 60 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-001",
+    "slug": "hunt-001-office-gera-shell",
+    "titulo": "Office ou navegador gerando shell/LOLBin",
+    "pergunta": "Documentos ou navegadores estão gerando shells, scripts ou utilitários incomuns?",
+    "camadas": [
+      "endpoint-servidor",
+      "email-colaboracao"
+    ],
+    "fontes": [
+      "EDR/XDR",
+      "EPP/ePO",
+      "E-mail/antispam",
+      "Proxy/DNS"
+    ],
+    "mitre": [
+      "T1204.002 Malicious File",
+      "T1059 Command and Scripting Interpreter",
+      "T1203 Exploitation for Client Execution"
+    ],
+    "dificuldade": "iniciante",
+    "status": "rascunho",
+    "passos": [
+      "Filtre processos cujo pai seja Office, navegador ou leitor de PDF.",
+      "Agrupe por pai, filho, usuário e host; comece pelos pares mais raros.",
+      "Inspecione linha de comando, arquivo de origem e conexão seguinte.",
+      "Pivote para a mensagem ou download que originou o arquivo."
+    ],
+    "benignos": [
+      "Macro corporativa aprovada",
+      "Atualizador legítimo",
+      "Automação de TI documentada"
+    ],
+    "pivos": [
+      "Usuário",
+      "Host",
+      "Arquivo",
+      "Hash",
+      "Mensagem",
+      "Domínio"
+    ],
+    "janela": "7 dias para triagem; 30 dias para baseline de pares pai-filho",
+    "tempo_estimado": "45 a 90 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-002",
+    "slug": "hunt-002-script-incomum",
+    "titulo": "Script com download, codificação ou execução incomum",
+    "pergunta": "Há PowerShell ou outro interpretador executando código oculto, baixado ou fora do padrão?",
+    "camadas": [
+      "endpoint-servidor"
+    ],
+    "fontes": [
+      "EDR/XDR",
+      "PowerShell ScriptBlock/Module Logging",
+      "AMSI",
+      "Proxy/DNS"
+    ],
+    "mitre": [
+      "T1059.001 PowerShell",
+      "T1105 Ingress Tool Transfer",
+      "T1027 Obfuscated Files or Information",
+      "T1140 Deobfuscate/Decode Files or Information"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Selecione interpretadores com codificação, download ou execução em memória.",
+      "Faça stacking por usuário, host, pai e padrão de comando.",
+      "Compare com baselines de administração e software de gestão.",
+      "Siga arquivos criados, persistência e conexões do processo."
+    ],
+    "benignos": [
+      "Script de administração",
+      "Ferramenta de RMM aprovada",
+      "Instalador de software"
+    ],
+    "pivos": [
+      "Processo pai",
+      "Usuário",
+      "URL",
+      "Arquivo criado",
+      "Host"
+    ],
+    "janela": "7 dias para triagem; 30 dias para baseline por usuário/host",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-003",
+    "slug": "hunt-003-lsass",
+    "titulo": "Acesso suspeito ao LSASS",
+    "pergunta": "Algum processo incomum acessou a memória do LSASS ou gerou material de credencial?",
+    "camadas": [
+      "endpoint-servidor",
+      "identidade"
+    ],
+    "fontes": [
+      "EDR/XDR",
+      "Sysmon/Windows",
+      "AD/Entra ID",
+      "PAM"
+    ],
+    "mitre": [
+      "T1003.001 OS Credential Dumping: LSASS Memory"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Liste processos que abriram o LSASS e suas permissões de acesso.",
+      "Remova apenas agentes de segurança conhecidos e validados.",
+      "Correlacione criação de dump, uso de ferramenta e logons seguintes.",
+      "Verifique se a conta afetada acessou outros hosts."
+    ],
+    "benignos": [
+      "EDR ou antivírus",
+      "Coleta forense autorizada",
+      "Diagnóstico feito por administrador"
+    ],
+    "pivos": [
+      "Processo origem",
+      "Usuário",
+      "Host",
+      "Arquivo dump",
+      "Logons seguintes"
+    ],
+    "janela": "7 dias para triagem; 30 dias para baseline de processos que acessam LSASS",
+    "tempo_estimado": "45 a 90 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-004",
+    "slug": "hunt-004-password-spray",
+    "titulo": "Password spray, força bruta e sucesso após falhas",
+    "pergunta": "Uma conta ou origem teve muitas falhas seguidas de sucesso ou desafio MFA incomum?",
+    "camadas": [
+      "identidade",
+      "rede-acesso"
+    ],
+    "fontes": [
+      "AD",
+      "Entra ID/IdP",
+      "VPN/ZTNA",
+      "MFA",
+      "E-mail/SaaS"
+    ],
+    "mitre": [
+      "T1110.003 Password Spraying",
+      "T1110.001 Password Guessing",
+      "T1110.004 Credential Stuffing",
+      "T1621 MFA Request Generation",
+      "T1078 Valid Accounts"
+    ],
+    "dificuldade": "iniciante",
+    "status": "rascunho",
+    "passos": [
+      "Agrupe falhas por conta, origem, aplicação e janela curta.",
+      "Destaque sucesso após sequência de falhas e MFA negado/aprovado.",
+      "Compare dispositivo, localização, ASN e horário com o baseline.",
+      "Pivote para sessões, regras de e-mail e mudanças após o logon."
+    ],
+    "benignos": [
+      "Senha antiga em dispositivo",
+      "Usuário viajando",
+      "Serviço com credencial desatualizada"
+    ],
+    "pivos": [
+      "Conta",
+      "IP/ASN",
+      "Dispositivo",
+      "Aplicação",
+      "Sessão"
+    ],
+    "janela": "24 horas para operação; 7 a 30 dias para baseline e campanha lenta",
+    "tempo_estimado": "45 a 90 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-005",
+    "slug": "hunt-005-novo-administrador",
+    "titulo": "Novo administrador ou grupo privilegiado alterado",
+    "pergunta": "Quem ganhou privilégio, quem concedeu e esse acesso foi usado depois?",
+    "camadas": [
+      "identidade",
+      "cloud-plataforma"
+    ],
+    "fontes": [
+      "AD",
+      "Entra ID/IdP",
+      "PAM/PIM",
+      "Cloud IAM",
+      "IAM/HR/chamados"
+    ],
+    "mitre": [
+      "T1098 Account Manipulation",
+      "T1136 Create Account",
+      "T1078 Valid Accounts"
+    ],
+    "dificuldade": "iniciante",
+    "status": "rascunho",
+    "passos": [
+      "Liste criações de conta e inclusões em grupos ou papéis privilegiados.",
+      "Valide solicitante, aprovador, chamado e prazo do acesso.",
+      "Procure primeiro logon e ações administrativas da conta.",
+      "Verifique contas dormentes, de serviço e sem dono."
+    ],
+    "benignos": [
+      "Provisionamento aprovado",
+      "Acesso emergencial registrado",
+      "Automação de IAM"
+    ],
+    "pivos": [
+      "Conta criada",
+      "Quem concedeu",
+      "Grupo/papel",
+      "Chamado",
+      "Primeiro uso"
+    ],
+    "janela": "7 dias para triagem; 30 a 90 dias para contas dormentes e privilégio antigo",
+    "tempo_estimado": "45 a 90 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-006",
+    "slug": "hunt-006-persistencia",
+    "titulo": "Persistência por tarefa, serviço ou WMI",
+    "pergunta": "Foram criados mecanismos de persistência raros ou fora do processo de gestão?",
+    "camadas": [
+      "endpoint-servidor",
+      "identidade"
+    ],
+    "fontes": [
+      "EDR/XDR",
+      "Windows Event Logs",
+      "Sysmon",
+      "AD/GPO",
+      "Gestão de endpoint"
+    ],
+    "mitre": [
+      "T1053.005 Scheduled Task",
+      "T1543.003 Windows Service",
+      "T1546.003 WMI Event Subscription"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Colete criação/alteração de tarefas, serviços e assinaturas WMI.",
+      "Agrupe por comando, autor, host e caminho do executável.",
+      "Priorize binários em pastas de usuário, scripts e nomes raros.",
+      "Relacione com processo criador e logon que o originou."
+    ],
+    "benignos": [
+      "Instalador corporativo",
+      "GPO ou ferramenta de gestão",
+      "Atualização de aplicação"
+    ],
+    "pivos": [
+      "Autor",
+      "Comando",
+      "Executável",
+      "Host",
+      "Processo criador"
+    ],
+    "janela": "7 dias para criação recente; 30 dias para baseline e mecanismo antigo",
+    "tempo_estimado": "60 a 90 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-007",
+    "slug": "hunt-007-movimento-lateral",
+    "titulo": "Movimento lateral por SMB, RDP, WinRM ou serviço remoto",
+    "pergunta": "Uma conta ou host acessou muitos destinos administrativos em padrão incomum?",
+    "camadas": [
+      "endpoint-servidor",
+      "identidade",
+      "rede-acesso"
+    ],
+    "fontes": [
+      "AD/IdP",
+      "EDR/XDR",
+      "Firewall/NDR",
+      "VPN/ZTNA",
+      "Inventário de ativos"
+    ],
+    "mitre": [
+      "T1021.001 Remote Desktop Protocol",
+      "T1021.002 SMB/Windows Admin Shares",
+      "T1021.006 Windows Remote Management",
+      "T1569.002 Service Execution",
+      "T1570 Lateral Tool Transfer"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Mapeie origem, destino, conta, protocolo e sucesso/falha.",
+      "Destaque fan-out raro e acesso a servidores críticos.",
+      "Correlacione serviço criado, processo remoto e arquivo copiado.",
+      "Reconstrua a cadeia a partir do primeiro host."
+    ],
+    "benignos": [
+      "Administração remota aprovada",
+      "Scanner de vulnerabilidade",
+      "Backup ou inventário"
+    ],
+    "pivos": [
+      "Conta",
+      "Host origem",
+      "Host destino",
+      "Protocolo",
+      "Serviço"
+    ],
+    "janela": "24 horas para expansão ativa; 7 a 30 dias para grafo e baseline",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-008",
+    "slug": "hunt-008-phishing-endpoint",
+    "titulo": "Phishing entregue até o endpoint",
+    "pergunta": "Mensagens entregues geraram clique, anexo executado ou conexão suspeita?",
+    "camadas": [
+      "email-colaboracao",
+      "endpoint-servidor",
+      "web-saas"
+    ],
+    "fontes": [
+      "Antispam/SEG",
+      "Mailbox audit",
+      "Proxy/DNS",
+      "EDR/XDR",
+      "IdP/OAuth"
+    ],
+    "mitre": [
+      "T1566.001 Spearphishing Attachment",
+      "T1566.002 Spearphishing Link",
+      "T1204.001 Malicious Link",
+      "T1204.002 Malicious File"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Comece por mensagens entregues com URL/anexo e veredito limpo ou desconhecido.",
+      "Cruze destinatário com clique, download e processo no endpoint.",
+      "Expanda para outros destinatários da mesma campanha.",
+      "Verifique regras de caixa, consentimento OAuth e logons após o clique."
+    ],
+    "benignos": [
+      "Campanha interna de conscientização",
+      "Newsletter legítima",
+      "Compartilhamento esperado"
+    ],
+    "pivos": [
+      "Mensagem",
+      "Remetente",
+      "URL",
+      "Anexo",
+      "Destinatário",
+      "Host"
+    ],
+    "janela": "7 dias para campanha; 30 dias para remetente/domínio e reincidência",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-009",
+    "slug": "hunt-009-c2-dns",
+    "titulo": "Destino raro, beaconing ou DNS incomum",
+    "pergunta": "Hosts mantêm comunicação periódica ou consultas DNS compatíveis com C2/túnel?",
+    "camadas": [
+      "rede-acesso",
+      "endpoint-servidor",
+      "web-saas"
+    ],
+    "fontes": [
+      "DNS resolver",
+      "Proxy/firewall",
+      "NDR",
+      "EDR/XDR",
+      "Threat intelligence"
+    ],
+    "mitre": [
+      "T1071.001 Web Protocols",
+      "T1071.004 DNS",
+      "T1048.003 Exfiltration Over Unencrypted/Obfuscated Non-C2 Protocol",
+      "T1568 Dynamic Resolution",
+      "T1573 Encrypted Channel"
+    ],
+    "dificuldade": "avançado",
+    "status": "rascunho",
+    "passos": [
+      "Faça stacking de domínios e destinos por raridade e número de hosts.",
+      "Analise periodicidade, tamanho, entropia e subdomínios longos.",
+      "Pivote do destino para processo, usuário e arquivo no endpoint.",
+      "Compare com serviços legítimos de telemetria e atualização."
+    ],
+    "benignos": [
+      "Telemetria de software",
+      "CDN e serviços cloud",
+      "Atualização ou licença"
+    ],
+    "pivos": [
+      "Domínio",
+      "IP",
+      "Processo",
+      "Usuário",
+      "Host",
+      "Periodicidade"
+    ],
+    "janela": "7 dias para destino raro; 30 dias para beaconing e baseline",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-010",
+    "slug": "hunt-010-exfiltracao",
+    "titulo": "Coleta, compactação e upload",
+    "pergunta": "Dados foram coletados ou compactados e depois enviados para fora?",
+    "camadas": [
+      "endpoint-servidor",
+      "dados-backup",
+      "web-saas",
+      "rede-acesso"
+    ],
+    "fontes": [
+      "EDR/XDR",
+      "DLP/CASB",
+      "Proxy/firewall",
+      "E-mail/cloud audit",
+      "Classificação de dados"
+    ],
+    "mitre": [
+      "T1005 Data from Local System",
+      "T1039 Data from Network Shared Drive",
+      "T1560.001 Archive via Utility",
+      "T1048 Exfiltration Over Alternative Protocol",
+      "T1567.002 Exfiltration to Cloud Storage"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Procure arquivadores, cópias em massa e acesso a pastas sensíveis.",
+      "Correlacione upload, nuvem pessoal, e-mail externo ou destino raro.",
+      "Meça volume, horário, usuário e classificação dos dados.",
+      "Verifique exclusão de cópias e preparação para impacto."
+    ],
+    "benignos": [
+      "Backup aprovado",
+      "Entrega legítima a cliente",
+      "Migração planejada"
+    ],
+    "pivos": [
+      "Usuário",
+      "Arquivo",
+      "Destino",
+      "Volume",
+      "Aplicação"
+    ],
+    "janela": "7 dias para sequência; 30 dias para baseline de volume por usuário/destino",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-011",
+    "slug": "hunt-011-waf-servidor",
+    "titulo": "Exploração no WAF seguida de atividade no servidor",
+    "pergunta": "Uma requisição exploratória teve sucesso e gerou processo, arquivo ou conexão no servidor?",
+    "camadas": [
+      "aplicacao-api",
+      "endpoint-servidor",
+      "rede-acesso"
+    ],
+    "fontes": [
+      "WAF",
+      "Logs de aplicação",
+      "EDR/XDR de servidor",
+      "FIM",
+      "Inventário de vulnerabilidades"
+    ],
+    "mitre": [
+      "T1190 Exploit Public-Facing Application",
+      "T1505.003 Web Shell",
+      "T1059 Command and Scripting Interpreter"
+    ],
+    "dificuldade": "avançado",
+    "status": "rascunho",
+    "passos": [
+      "Selecione payloads exploratórios com resposta de sucesso ou mudança de comportamento.",
+      "Pivote por horário, URI, IP e sessão para logs da aplicação.",
+      "No servidor, procure processo filho do serviço web e arquivo novo.",
+      "Expanda para outros alvos do mesmo IP ou padrão."
+    ],
+    "benignos": [
+      "Teste de segurança autorizado",
+      "Scanner aprovado",
+      "Erro de aplicação sem exploração"
+    ],
+    "pivos": [
+      "IP",
+      "URI",
+      "Sessão",
+      "Servidor",
+      "Processo",
+      "Arquivo"
+    ],
+    "janela": "24 horas para exploração ativa; 7 a 30 dias para campanha e baseline",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  },
+  {
+    "id": "HUNT-012",
+    "slug": "hunt-012-cloud-iam",
+    "titulo": "Cloud: chave, papel privilegiado, log desativado ou storage público",
+    "pergunta": "Mudanças de identidade ou exposição em cloud criaram caminho de acesso indevido?",
+    "camadas": [
+      "cloud-plataforma",
+      "identidade",
+      "dados-backup"
+    ],
+    "fontes": [
+      "CloudTrail/Azure Activity/GCP Audit",
+      "IAM/CIEM",
+      "CSPM",
+      "IdP",
+      "Logs de storage/dados"
+    ],
+    "mitre": [
+      "T1078.004 Cloud Accounts",
+      "T1098.001 Additional Cloud Credentials",
+      "T1098.003 Additional Cloud Roles",
+      "T1562.008 Disable Cloud Logs",
+      "T1530 Data from Cloud Storage Object"
+    ],
+    "dificuldade": "intermediário",
+    "status": "rascunho",
+    "passos": [
+      "Liste criação de chave, papel privilegiado e política permissiva.",
+      "Verifique desativação de logs, snapshot e storage público.",
+      "Compare ator, origem, horário e automação esperada.",
+      "Pivote para uso posterior da credencial e recursos acessados."
+    ],
+    "benignos": [
+      "Deploy automatizado",
+      "Mudança aprovada",
+      "Conta de serviço conhecida"
+    ],
+    "pivos": [
+      "Ator",
+      "Recurso",
+      "Papel",
+      "Chave",
+      "Origem",
+      "Mudança"
+    ],
+    "janela": "24 horas para mudança crítica; 7 a 30 dias para baseline de ator/recurso",
+    "tempo_estimado": "60 a 120 min",
+    "revisado_em": "2026-12-13"
+  }
+]

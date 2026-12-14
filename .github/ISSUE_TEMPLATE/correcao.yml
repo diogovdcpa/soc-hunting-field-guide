@@ -1,0 +1,21 @@
+name: Correção
+description: Corrigir conteúdo, link, query ou classificação
+title: "[Correção] "
+labels: ["correction"]
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página ou arquivo
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que está errado ou desatualizado?
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte ou teste que sustenta a correção

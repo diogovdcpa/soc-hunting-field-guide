@@ -1,0 +1,50 @@
+---
+title: Manual de Hunting para SOC
+description: Guia prático em português, independente de fornecedor, para investigar ameaças com telemetria de endpoint, identidade, e-mail, rede, WAF, cloud e demais camadas de proteção.
+template: splash
+hero:
+  tagline: Hipótese, telemetria confiável, investigação, pivôs, decisão e detecção. Um manual de campo para o profissional de SOC usar durante o turno.
+  actions:
+    - text: Começar um hunt
+      link: hunts/
+      icon: right-arrow
+    - text: Ver matriz de cobertura
+      link: camadas/
+      icon: document
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Por onde começar
+
+<CardGrid stagger>
+  <Card title="Tenho um alerta" icon="warning">
+    Use a rotina de triagem, confirme a telemetria e expanda o escopo antes de concluir.
+    [Como usar no turno](comece-aqui/como-usar/)
+  </Card>
+  <Card title="Quero caçar hoje" icon="magnifier">
+    Escolha um hunt por camada, fonte, técnica MITRE ou dificuldade no catálogo filtrável.
+    [Abrir catálogo](hunts/)
+  </Card>
+  <Card title="Não sei se enxergo o ambiente" icon="shield">
+    Comece por fontes silenciosas, cobertura, frescor, parse, retenção e contexto.
+    [Qualidade de telemetria](metodologia/qualidade-de-telemetria/)
+  </Card>
+  <Card title="Quero virar detecção" icon="setting">
+    Todo hunt deve terminar em regra, tuning, correção de gap ou decisão documentada.
+    [Do hunt para a detecção](deteccao/)
+  </Card>
+</CardGrid>
+
+## Princípios
+
+- **Comportamento antes do produto.** O núcleo é independente de fornecedor; queries específicas são adaptadores.
+- **Telemetria antes da conclusão.** “Não encontrei” só vale depois de provar que a fonte enxergava o período e o escopo.
+- **MITRE ATT&CK como mapa.** Técnica, evidência e fonte de dados andam juntas.
+- **Exemplos sintéticos.** Nenhum dado real de cliente, empregador ou ambiente produtivo.
+- **Status honesto.** Rascunho, testado em lab e validado em campo são coisas diferentes.
+
+:::caution[Estado do projeto]
+Este é o esqueleto inicial. A taxonomia de camadas já está mapeada, os guias do núcleo SOC estão em versão inicial e os 13 primeiros hunts estão em rascunho para revisão e teste.
+:::
