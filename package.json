@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "description": "Manual prático e independente de fornecedor para threat hunting em SOC.",
   "author": "Diogo Vaz de Caldas",
