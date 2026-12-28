@@ -4,6 +4,11 @@ import camadas from '../data/camadas.json';
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const camadaNome = Object.fromEntries(camadas.map((c) => [c.id, c.nome]));
 const dificuldades = [...new Set(hunts.map((h) => h.dificuldade))];
+const statusLabel: Record<string, string> = {
+  rascunho: 'Rascunho',
+  lab: 'Testado em lab',
+  'validado-em-campo': 'Validado em campo',
+};
 ---
 <div class="filter-bar" data-hunt-filters>
   <label>Buscar
@@ -29,36 +34,63 @@ const dificuldades = [...new Set(hunts.map((h) => h.dificuldade))];
       <option value="validado-em-campo">Validado em campo</option>
     </select>
   </label>
+  <button class="filter-clear" type="button" data-filter-clear>Limpar filtros</button>
 </div>
-<p class="small" data-hunt-count>{hunts.length} hunts no catálogo inicial.</p>
+<p class="small" data-hunt-count aria-live="polite">{hunts.length} hunts no catálogo inicial.</p>
 <div class="hunt-grid" data-hunt-grid>
   {hunts.map((hunt) => (
     <article
       class="hunt-card"
-      data-search={`${hunt.id} ${hunt.titulo} ${hunt.pergunta} ${hunt.fontes.join(' ')} ${hunt.mitre.join(' ')}`.toLowerCase()}
+      data-search={`${hunt.id} ${hunt.titulo} ${hunt.pergunta} ${hunt.fontes.join(' ')} ${hunt.mitre.join(' ')} ${hunt.camadas.join(' ')} ${hunt.dificuldade} ${hunt.status} ${hunt.janela} ${hunt.tempo_estimado}`.toLowerCase()}
       data-camadas={hunt.camadas.join(' ')}
       data-dificuldade={hunt.dificuldade}
       data-status={hunt.status}
     >
-      <h3><a href={`${base}hunts/${hunt.slug}/`}>{hunt.id} · {hunt.titulo}</a></h3>
-      <p>{hunt.pergunta}</p>
-      <div class="meta">
-        <span class="badge">{hunt.dificuldade}</span>
-        <span class="badge">{hunt.status}</span>
-        {hunt.mitre.map((m) => <span class="badge">{m}</span>)}
+      <div class="hunt-entry__heading">
+        <span class="hunt-entry__id">{hunt.id}</span>
+        <h3><a href={`${base}hunts/${hunt.slug}/`}>{hunt.titulo}</a></h3>
+        <p>{hunt.pergunta}</p>
       </div>
-      <p class="small">{hunt.camadas.map((id) => camadaNome[id]).join(' · ')}</p>
-      <p class="small">Fontes: {hunt.fontes.join(', ')}</p>
-      <p class="small">Janela: {hunt.janela}</p>
-      <p class="small">Tempo estimado: {hunt.tempo_estimado} · Revisado em {hunt.revisado_em}</p>
+      <div class="hunt-entry__facts">
+        <div class="hunt-entry__tags">
+          <span class="hunt-tag">{hunt.dificuldade}</span>
+          <span class="hunt-status" data-status={hunt.status}>{statusLabel[hunt.status] ?? hunt.status}</span>
+          {hunt.mitre.map((m) => <span class="hunt-tag">{m}</span>)}
+        </div>
+        <dl class="hunt-entry__details">
+          <div>
+            <dt>Camadas</dt>
+            <dd>{hunt.camadas.map((id) => camadaNome[id]).join(' · ')}</dd>
+          </div>
+          <div>
+            <dt>Fontes</dt>
+            <dd>{hunt.fontes.join(', ')}</dd>
+          </div>
+          <div>
+            <dt>Janela</dt>
+            <dd>{hunt.janela}</dd>
+          </div>
+          <div>
+            <dt>Tempo estimado</dt>
+            <dd>{hunt.tempo_estimado}</dd>
+          </div>
+          <div>
+            <dt>Revisado em</dt>
+            <dd>{hunt.revisado_em}</dd>
+          </div>
+        </dl>
+      </div>
     </article>
   ))}
+  <p class="hunt-empty" data-hunt-empty hidden>Nenhum hunt corresponde aos filtros selecionados.</p>
 </div>
 <script>
   const root = document.querySelector('[data-hunt-filters]');
   const grid = document.querySelector('[data-hunt-grid]');
   const count = document.querySelector('[data-hunt-count]');
-  if (root && grid && count) {
+  const empty = grid?.querySelector<HTMLElement>('[data-hunt-empty]');
+  const clear = root?.querySelector<HTMLButtonElement>('[data-filter-clear]');
+  if (root && grid && count && clear) {
     const cards = [...grid.querySelectorAll<HTMLElement>('.hunt-card')];
     const apply = () => {
       const q = root.querySelector<HTMLInputElement>('[data-filter="q"]')?.value.trim().toLowerCase() ?? '';
@@ -75,8 +107,16 @@ const dificuldades = [...new Set(hunts.map((h) => h.dificuldade))];
         if (ok) visible += 1;
       }
       count.textContent = `${visible} hunt(s) encontrado(s).`;
+      if (empty) empty.hidden = visible !== 0;
     };
     root.addEventListener('input', apply);
     root.addEventListener('change', apply);
+    clear.addEventListener('click', () => {
+      root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select').forEach((control) => {
+        control.value = '';
+      });
+      apply();
+      root.querySelector<HTMLInputElement>('[data-filter="q"]')?.focus();
+    });
   }
 </script>

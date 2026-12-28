@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T00:55:32.449Z",
+  "title": "Design System: Manual de Hunting para SOC",
+  "extensions": {
+    "colorMeta": {
+      "atlas-ink": {
+        "role": "primary",
+        "displayName": "Atlas Ink",
+        "canonical": "#102b33",
+        "tonalRamp": [
+          "#0c1a1d",
+          "#102022",
+          "#102b33",
+          "#203d40",
+          "#41574f",
+          "#61796f",
+          "#92a99e",
+          "#d7e4dc"
+        ]
+      },
+      "atlas-paper": {
+        "role": "neutral",
+        "displayName": "Atlas Paper",
+        "canonical": "#f3f5ed",
+        "tonalRamp": [
+          "#263f40",
+          "#536d68",
+          "#789087",
+          "#bbc9be",
+          "#dce5dc",
+          "#eaf0e8",
+          "#f3f5ed",
+          "#fffaf0"
+        ]
+      },
+      "atlas-contour": {
+        "role": "primary-accent",
+        "displayName": "Atlas Contour",
+        "canonical": "#b8ca6c",
+        "tonalRamp": [
+          "#263d38",
+          "#41574f",
+          "#61796f",
+          "#92a99e",
+          "#b8ca6c",
+          "#dce5dc",
+          "#e8f0e9",
+          "#f3f5ed"
+        ]
+      },
+      "atlas-route": {
+        "role": "route-accent",
+        "displayName": "Atlas Route",
+        "canonical": "#e65d36",
+        "tonalRamp": [
+          "#6f2418",
+          "#96301f",
+          "#b8422e",
+          "#d05232",
+          "#e65d36",
+          "#f08a68",
+          "#ff9a79",
+          "#ffe3d7"
+        ]
+      },
+      "route-active-light": {
+        "role": "light-theme-accent",
+        "displayName": "Route Active Light",
+        "canonical": "#a63e26",
+        "tonalRamp": [
+          "#5f2419",
+          "#7d301f",
+          "#96351f",
+          "#a63e26",
+          "#c7775b",
+          "#f08a68",
+          "#f6e4da",
+          "#fff8f1"
+        ]
+      },
+      "route-active-dark": {
+        "role": "dark-theme-accent",
+        "displayName": "Route Active Dark",
+        "canonical": "#ff9a79",
+        "tonalRamp": [
+          "#96351f",
+          "#a63e26",
+          "#c7775b",
+          "#e65d36",
+          "#f08a68",
+          "#ff9a79",
+          "#ffe3d7",
+          "#fffaf0"
+        ]
+      },
+      "neutral-bg-dark": {
+        "role": "dark-background",
+        "displayName": "Dark Night",
+        "canonical": "#102022",
+        "tonalRamp": [
+          "#0b1b1e",
+          "#0c1a1d",
+          "#102022",
+          "#192d2e",
+          "#293d39",
+          "#41574f",
+          "#61796f",
+          "#92a99e"
+        ]
+      },
+      "neutral-bg-light": {
+        "role": "light-background",
+        "displayName": "Light Paper",
+        "canonical": "#f3f5ed",
+        "tonalRamp": [
+          "#536d68",
+          "#789087",
+          "#bbc9be",
+          "#d2ded3",
+          "#dce5dc",
+          "#e4ebe2",
+          "#eaf0e8",
+          "#f3f5ed"
+        ]
+      },
+      "text-dark": {
+        "role": "dark-theme-text",
+        "displayName": "Dark Text",
+        "canonical": "#d7e4dc",
+        "tonalRamp": [
+          "#192d2e",
+          "#2a3d39",
+          "#41574f",
+          "#61796f",
+          "#92a99e",
+          "#c1d1c8",
+          "#d7e4dc",
+          "#e8f0e9"
+        ]
+      },
+      "text-light": {
+        "role": "light-theme-text",
+        "displayName": "Light Text",
+        "canonical": "#263f40",
+        "tonalRamp": [
+          "#17383d",
+          "#203d40",
+          "#263f40",
+          "#304c4d",
+          "#536d68",
+          "#789087",
+          "#bbc9be",
+          "#eaf0e8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and page-level headings; maintains a calm but decisive first viewport."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form operational documentation, descriptions, and table prose."
+      },
+      "label-mono": {
+        "displayName": "Label-Mono",
+        "purpose": "Hunt IDs and compact technical identifiers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-lift",
+        "value": "0 0.3rem 1rem rgb(7 24 28 / 14%)",
+        "purpose": "Separates the masthead from page content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "route-link",
+        "value": "color 140ms ease",
+        "purpose": "Subtle title color change on route hover and focus."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition-duration: 0.01ms",
+        "purpose": "Near-immediate transitions for users with reduced-motion preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "50rem"
+      },
+      {
+        "name": "sm",
+        "value": "36rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Hero Primary Button",
+      "kind": "button",
+      "refersTo": "hero-primary",
+      "description": "Primary destination action in the homepage hero.",
+      "html": "<button class=\"ds-btn-primary\">Começar um hunt</button>",
+      "css": ".ds-btn-primary { min-height: 3rem; border: 1px solid #b8ca6c; border-radius: 5.6px; padding: 0.75rem 1.25rem; background: #b8ca6c; color: #102b33; font: 650 1rem system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-btn-primary:hover { filter: brightness(1.08); } .ds-btn-primary:focus-visible { outline: 2px solid #b8ca6c; outline-offset: 3px; } .ds-btn-primary:active { filter: brightness(0.96); }"
+    },
+    {
+      "name": "Hero Secondary Button",
+      "kind": "button",
+      "refersTo": "hero-secondary",
+      "description": "Secondary destination action in the homepage hero.",
+      "html": "<button class=\"ds-btn-secondary\">Ver matriz de cobertura</button>",
+      "css": ".ds-btn-secondary { min-height: 3rem; border: 1px solid #9caf9f; border-radius: 5.6px; padding: 0.75rem 1.25rem; background: #102b33; color: #f3f5ed; font: 650 1rem system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-btn-secondary:hover { border-color: #b8ca6c; filter: brightness(1.08); } .ds-btn-secondary:focus-visible { outline: 2px solid #b8ca6c; outline-offset: 3px; } .ds-btn-secondary:active { filter: brightness(0.96); }"
+    },
+    {
+      "name": "Filter Clear Button",
+      "kind": "button",
+      "refersTo": "status-chip",
+      "description": "Resets hunt catalog filters and restores focus to search.",
+      "html": "<button class=\"ds-filter-clear\" type=\"button\">Limpar filtros</button>",
+      "css": ".ds-filter-clear { min-height: 2.75rem; border: 1px solid #ff9a79; border-radius: 3.2px; padding: 0.55rem 0.7rem; background: transparent; color: #ff9a79; font: 650 1rem system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-filter-clear:hover { background: #263d38; } .ds-filter-clear:focus-visible { outline: 2px solid #ff9a79; outline-offset: 2px; } .ds-filter-clear:active { background: #41574f; }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "description": "Native filter search field with a dark surface and coral keyboard focus.",
+      "html": "<label class=\"ds-field\">Buscar<input class=\"ds-input\" type=\"search\" placeholder=\"Ex.: LSASS, phishing, DNS\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.4rem; color: #d7e4dc; font: 650 0.88rem system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-input { width: 100%; min-height: 2.75rem; border: 1px solid #41574f; border-radius: 3.2px; padding: 0.55rem 0.7rem; background: #102022; color: #d7e4dc; font: inherit; } .ds-input::placeholder { color: #92a99e; opacity: 1; } .ds-input:focus-visible { outline: 2px solid #ff9a79; outline-offset: 2px; }"
+    },
+    {
+      "name": "Status Chip",
+      "kind": "chip",
+      "refersTo": "status-chip",
+      "description": "Compact status label for hunt validation state.",
+      "html": "<span class=\"ds-status-chip ds-status-draft\">Rascunho</span>",
+      "css": ".ds-status-chip { display: inline-flex; align-items: center; min-height: 1.6rem; border: 1px solid #41574f; border-radius: 999px; padding: 0.12rem 0.55rem; font: 650 0.78rem/1.25 system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif; } .ds-status-draft { border-color: #c7775b; background: rgba(230,93,54,0.13); color: #d7e4dc; } .ds-status-chip:focus-visible { outline: 2px solid #ff9a79; outline-offset: 2px; }"
+    },
+    {
+      "name": "Route Atlas Link",
+      "kind": "nav",
+      "refersTo": "route-link",
+      "description": "Homepage route that connects an investigation need to a destination.",
+      "html": "<a class=\"ds-route-link\" href=\"#\"><span><strong class=\"ds-route-title\">Quero caçar hoje</strong><small class=\"ds-route-description\">Escolha um hunt por camada, fonte, técnica ou dificuldade.</small></span><span class=\"ds-route-destination\">Abrir catálogo</span></a>",
+      "css": ".ds-route-link { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 0.5rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid #2a3d39; color: #263f40; text-decoration: none; } .ds-route-title { display: block; color: #17383d; font-size: 1.12rem; font-weight: 700; line-height: 1.35; } .ds-route-description { display: block; max-width: 68ch; margin-top: 0.25rem; color: #304c4d; line-height: 1.6; } .ds-route-destination { color: #a63e26; font-size: 0.92rem; font-weight: 650; } .ds-route-link:hover .ds-route-title, .ds-route-link:focus-visible .ds-route-title { color: #a63e26; } .ds-route-link:focus-visible { outline: 2px solid #a63e26; outline-offset: 3px; }"
+    },
+    {
+      "name": "Hunt Card",
+      "kind": "card",
+      "description": "Flat catalog entry with title and technical facts divided at desktop widths.",
+      "html": "<article class=\"ds-hunt-card\"><div><span class=\"ds-hunt-id\">HUNT-001</span><h3>Office ou navegador gerando shell/LOLBin</h3><p>Identificar processos filhos incomuns.</p></div><div><span class=\"ds-status-chip ds-status-draft\">Rascunho</span><dl class=\"ds-hunt-details\"><dt>Fontes</dt><dd>Endpoint</dd><dt>Janela</dt><dd>24h</dd></dl></div></article>",
+      "css": ".ds-hunt-card { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); gap: 1rem 2.25rem; padding: 1.5rem 0; border-top: 1px solid #d2ded3; background: transparent; color: #263f40; } .ds-hunt-card:focus-within { outline: 2px solid #a63e26; outline-offset: 4px; } .ds-hunt-id { color: #536d68; font: 400 0.78rem/1.25 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0.035em; } .ds-hunt-card h3 { margin: 0.45rem 0 0.5rem; font-size: 1.15rem; line-height: 1.35; } .ds-hunt-card p { margin: 0; color: #304c4d; } .ds-hunt-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem 1.25rem; margin: 0.9rem 0 0; } .ds-hunt-details dt { color: #536d68; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; } .ds-hunt-details dd { margin: 0.15rem 0 0; }"
+    },
+    {
+      "name": "Coverage Table",
+      "kind": "card",
+      "description": "Scrollable matrix for telemetry layer coverage and status.",
+      "html": "<div class=\"ds-table-wrap\" role=\"region\" tabindex=\"0\"><table class=\"ds-coverage\"><thead><tr><th>Camada</th><th>Fase</th><th>Status</th><th>Evidência</th></tr></thead><tbody><tr><th>Endpoint e servidor</th><td>Fase 1</td><td><span class=\"ds-status-chip ds-status-mapped\">Mapeado</span></td><td>Processos e arquivos</td></tr></tbody></table></div>",
+      "css": ".ds-table-wrap { max-width: 100%; overflow-x: auto; border-block: 1px solid #d2ded3; } .ds-table-wrap:focus-visible { outline: 2px solid #a63e26; outline-offset: 3px; } .ds-coverage { width: 100%; min-width: 48rem; border-collapse: collapse; text-align: start; } .ds-coverage th, .ds-coverage td { padding: 0.85rem 0.75rem; border-bottom: 1px solid #d2ded3; vertical-align: top; } .ds-coverage thead th { color: #304c4d; background: #eaf0e8; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.045em; text-transform: uppercase; } .ds-status-mapped { color: #304c4d; background: #eaf0e8; }"
+    },
+    {
+      "name": "Hero",
+      "kind": "custom",
+      "description": "Signature Contour Atlas frame with title, copy, actions and cartographic route artwork.",
+      "html": "<section class=\"ds-hero\"><div class=\"ds-hero-copy\"><h1>Manual de Hunting para SOC</h1><p>Hipótese, telemetria confiável, investigação, pivôs, decisão e detecção.</p></div><div class=\"ds-hero-atlas\" aria-hidden=\"true\"></div></section>",
+      "css": ".ds-hero { display: grid; grid-template-columns:minmax(0,1.15fr) minmax(14rem,.85fr); gap:clamp(1.5rem,4vw,3.5rem); align-items:center; min-height:22rem; padding:clamp(1.5rem,4vw,3.25rem); overflow:hidden; border:1px solid #2e4a48; border-radius:5.6px; background:#102b33; } .ds-hero-copy { align-self:center; } .ds-hero-copy h1 { max-width:11ch; margin:0 0 1.5rem; color:#f3f5ed; font:700 clamp(2.5rem,5vw,4.25rem)/1.03 system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif; letter-spacing:-0.04em; } .ds-hero-copy p { max-width:48ch; color:#d7e4dc; font-size:clamp(1rem,1.4vw,1.2rem); line-height:1.65; } .ds-hero-atlas { min-height:15rem; background:radial-gradient(circle at 20% 20%,transparent 0 34%,#b8ca6c 35% 36%,transparent 37%),linear-gradient(135deg,transparent 48%,#e65d36 49% 50%,transparent 51%); } @media(max-width:800px){.ds-hero{grid-template-columns:minmax(0,1fr)}.ds-hero-atlas{min-height:8rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Contour Atlas",
+    "overview": "O sistema apresenta a documentação como um atlas operacional em camadas: moldura azul-petróleo, superfícies claras, contornos verde-oliva e uma rota coral indicam posição sem competir com a leitura técnica. A interface deve parecer calma, cartográfica e orientada a decisão; o texto permanece primeiro, enquanto linhas, marcadores e mapas pequenas dão contexto às relações entre hipótese, telemetria e pivôs.\n\nA direção usa a linguagem Starlight como base reconhecível para navegação, busca, índice lateral e tema, mas a camada Contour Atlas a personaliza com uma hierarquia mais explícita. O contraste e a medida dos textos devem ser preservados em todas as extensões; decoração cartográfica não deve se transformar em ruído, e nenhum status visual pode sugerir validação além do que o conteúdo declara.",
+    "keyCharacteristics": [
+      "Estrutura documental com wayfinding cartográfico.",
+      "Moldura azul-petróleo e superfícies claras em ambos os temas.",
+      "Contornos verde-oliva para posição e contorno neutro.",
+      "Rota coral para relações, marcadores e estado ativo.",
+      "Marcações compactas e leitura longa em medida controlada."
+    ],
+    "rules": [
+      {
+        "name": "The Atlas Truth Rule",
+        "body": "O atlas organiza relações; não apresenta dados ou graus de confiança que não existam no conteúdo.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Surface Rule",
+        "body": "Tema claro usa Atlas Paper como superfície de leitura; tema escuro usa Dark Night, enquanto Atlas Ink permanece como moldura compartilhada.",
+        "section": "colors"
+      },
+      {
+        "name": "The Status Color Rule",
+        "body": "A cor verde-oliva indica estado pronto ou testado; coral indica rascunho, rota ou ação; cinzas neutros indicam apenas mapeamento ou metadados.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measure Rule",
+        "body": "O corpo documental usa uma medida máxima de 74ch; cards e linhas de navegação podem ampliar apenas no layout principal sem quebrar a leitura.",
+        "section": "typography"
+      },
+      {
+        "name": "The Route Before Grid Rule",
+        "body": "Escolher um destino ou bifurcação vem antes de decorar com grades; cards e tabelas são organizados a partir da tarefa do analista.",
+        "section": "layout"
+      },
+      {
+        "name": "The No-Cards-as-Chrome Rule",
+        "body": "Hunt cards não usam caixas elevadas; cada entrada é separada pela mesma linha horizontal usada no atlas de rotas.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Small-Radius Rule",
+        "body": "Cantos pequenos preservam a sensação documental; pílulas são reservadas a chips, status e marcadores circulares.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do use Atlas Ink para mastheads e moldura principal.",
+      "Do use Atlas Contour para ação primária e indicação positiva já sustentada pelo status.",
+      "Do use Atlas Route para marcadores, rota e ênfase ativa.",
+      "Do preserve system text at 1rem or larger for body copy and a readable 74ch measure.",
+      "Do keep hunt validation states explicit: Rascunho, Testado em lab e Validado em campo.",
+      "Do make coverage tables horizontally scrollable instead of shrinking cells below legibility.",
+      "Do use `outline: 2px` for keyboard focus and keep 2px–3px of offset."
+    ],
+    "donts": [
+      "Don't turn contour lines or route dots into unexplained decorative icons.",
+      "Don't add shadows or raised cards to hunt entries.",
+      "Don't use system display faces or bespoke icon glyphs as invented product marks.",
+      "Don't invent lab or field validation for a hunt whose status is rascunho.",
+      "Don't replace `ui-monospace` with a display face for IDs or technical metadata.",
+      "Don't let coral or olive be used as unlabelled decoration without a state or route meaning."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "052586bcdbbe6f168c953009b480eebf6d3073fd4bcf8384aeb9af4d19b56052"
+  }
+}

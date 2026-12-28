@@ -9,6 +9,7 @@ const base = process.env.ASTRO_BASE || '/soc-hunting-field-guide';
 export default defineConfig({
 	site,
 	base,
+	devToolbar: { enabled: false },
 	integrations: [
 		starlight({
 			title: 'Manual de Hunting para SOC',
@@ -19,7 +20,6 @@ export default defineConfig({
 			},
 			customCss: ['./src/styles/custom.css'],
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/diogovdcpa/soc-hunting-field-guide' }],
-			editLink: { baseUrl: 'https://github.com/diogovdcpa/soc-hunting-field-guide/edit/main/' },
 			lastUpdated: true,
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
 			sidebar: [

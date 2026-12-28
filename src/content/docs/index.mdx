@@ -14,28 +14,48 @@ hero:
       variant: secondary
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
-
 ## Por onde começar
 
-<CardGrid stagger>
-  <Card title="Tenho um alerta" icon="warning">
-    Use a rotina de triagem, confirme a telemetria e expanda o escopo antes de concluir.
-    [Como usar no turno](comece-aqui/como-usar/)
-  </Card>
-  <Card title="Quero caçar hoje" icon="magnifier">
-    Escolha um hunt por camada, fonte, técnica MITRE ou dificuldade no catálogo filtrável.
-    [Abrir catálogo](hunts/)
-  </Card>
-  <Card title="Não sei se enxergo o ambiente" icon="shield">
-    Comece por fontes silenciosas, cobertura, frescor, parse, retenção e contexto.
-    [Qualidade de telemetria](metodologia/qualidade-de-telemetria/)
-  </Card>
-  <Card title="Quero virar detecção" icon="setting">
-    Todo hunt deve terminar em regra, tuning, correção de gap ou decisão documentada.
-    [Do hunt para a detecção](deteccao/)
-  </Card>
-</CardGrid>
+<nav class="route-atlas" aria-label="Por onde começar">
+  <ul class="route-atlas__list">
+    <li class="route-atlas__item">
+      <a class="route-atlas__link" href="comece-aqui/como-usar/">
+        <span>
+          <span class="route-atlas__title">Tenho um alerta</span>
+          <span class="route-atlas__description">Use a rotina de triagem, confirme a telemetria e expanda o escopo antes de concluir.</span>
+        </span>
+        <span class="route-atlas__destination">Como usar no turno</span>
+      </a>
+    </li>
+    <li class="route-atlas__item">
+      <a class="route-atlas__link" href="hunts/">
+        <span>
+          <span class="route-atlas__title">Quero caçar hoje</span>
+          <span class="route-atlas__description">Escolha um hunt por camada, fonte, técnica MITRE ou dificuldade no catálogo filtrável.</span>
+        </span>
+        <span class="route-atlas__destination">Abrir catálogo</span>
+      </a>
+    </li>
+    <li class="route-atlas__item">
+      <a class="route-atlas__link" href="metodologia/qualidade-de-telemetria/">
+        <span>
+          <span class="route-atlas__title">Não sei se enxergo o ambiente</span>
+          <span class="route-atlas__description">Comece por fontes silenciosas, cobertura, frescor, parse, retenção e contexto.</span>
+        </span>
+        <span class="route-atlas__destination">Qualidade de telemetria</span>
+      </a>
+    </li>
+    <li class="route-atlas__item">
+      <a class="route-atlas__link" href="deteccao/">
+        <span>
+          <span class="route-atlas__title">Quero virar detecção</span>
+          <span class="route-atlas__description">Todo hunt deve terminar em regra, tuning, correção de gap ou decisão documentada.</span>
+        </span>
+        <span class="route-atlas__destination">Do hunt para a detecção</span>
+      </a>
+    </li>
+  </ul>
+</nav>
 
 ## Princípios
 

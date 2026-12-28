@@ -8,16 +8,28 @@ const labels: Record<string, string> = {
   'adaptador-testado': 'Adaptador testado',
 };
 ---
-<div class="coverage-grid">
-  {camadas.map((camada) => (
-    <article class="coverage-card">
-      <h3>{camada.guia ? <a href={`${base}${camada.guia}/`}>{camada.nome}</a> : camada.nome}</h3>
-      <div class="meta">
-        <span class="badge">Fase {camada.fase}</span>
-        <span class="badge"><strong>{labels[camada.status] ?? camada.status}</strong></span>
-      </div>
-      <p>{camada.evidencia}</p>
-      <p class="small">{camada.categorias.join(' · ')}</p>
-    </article>
-  ))}
+<p class="coverage-scroll-hint small">Deslize horizontalmente para ver todas as colunas da matriz.</p>
+<div class="coverage-table-wrap" role="region" aria-label="Matriz de cobertura por camada" tabindex="0">
+  <table class="coverage-table">
+    <thead>
+      <tr>
+        <th scope="col">Camada</th>
+        <th scope="col">Fase</th>
+        <th scope="col">Status</th>
+        <th scope="col">Evidência</th>
+        <th scope="col">Categorias</th>
+      </tr>
+    </thead>
+    <tbody>
+      {camadas.map((camada) => (
+        <tr>
+          <th scope="row">{camada.guia ? <a href={`${base}${camada.guia}/`}>{camada.nome}</a> : camada.nome}</th>
+          <td>Fase {camada.fase}</td>
+          <td><span class={`coverage-status coverage-status--${camada.status}`}>{labels[camada.status] ?? camada.status}</span></td>
+          <td>{camada.evidencia}</td>
+          <td>{camada.categorias.join(' · ')}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
 </div>
